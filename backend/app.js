@@ -1,19 +1,23 @@
 const express = require("express");
 require("dotenv").config();
-const router = require("./routes/test");
 const cors = require("cors");
 
 const app = express();
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5000;
 
 app.use(cors());
-app.use("/", router);
+app.use(express.json());
 
-try {
-  app.listen(PORT, err => {
-    console.log(`backend is live on port : ${PORT}`);
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "ok",
+    server: process.env.APP_NAME,
+    port: PORT,
+    pid: process.pid
   });
-} catch {
-  console.log(`error in server connection ${err}`);
-}
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`backend ${process.env.APP_NAME} running on ${PORT}`);
+});

@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  app1:
+    build: ./backend
+    environment:
+      - APP_NAME=app1
+      - PORT=5001
+    expose:
+      - "5001"
+
+  app2:
+    build: ./backend
+    environment:
+      - APP_NAME=app2
+      - PORT=5002
+    expose:
+      - "5002"
+
+  app3:
+    build: ./backend
+    environment:
+      - APP_NAME=app3
+      - PORT=5003
+    expose:
+      - "5003"
+
+  frontend:
+    build: ./frontend
+    container_name: frontend-nginx
+    ports:
+      - "3000:80"
+    depends_on:
+      - app1
+      - app2
+      - app3

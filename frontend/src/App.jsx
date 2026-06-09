@@ -4,8 +4,10 @@ import axios from "axios";
 
 function App() {
   useEffect(() => {
-    axios.get("http://localhost:1826/api/health");
-  }, []);
+  axios.get("/api/health")
+    .then(res => console.log(res.data))
+    .catch(err => console.error(err));
+}, []);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
